@@ -1,0 +1,89 @@
+﻿<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0e0e11"><title>NEXUS AI | Secure Access</title><link rel="icon" href="/nexus.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e0e11;--panel:#16161a;--panel2:#1b1b22;--line:rgba(255,255,255,.09);--muted:#9ca3af;--text:#ececf1;--accent:#8b5cf6;--grad:linear-gradient(125deg,#6366f1 0%,#8b5cf6 52%,#ec4899 100%)}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100vh;height:100dvh;font-family:Inter,system-ui,sans-serif;color:var(--text);overflow:hidden}
+body{display:grid;place-items:center;padding:16px;background:radial-gradient(ellipse at 18% 16%,rgba(99,102,241,.17),transparent 35%),radial-gradient(ellipse at 82% 82%,rgba(168,85,247,.13),transparent 32%),#0e0e11}
+.ambient{position:fixed;inset:0;pointer-events:none;overflow:hidden}.ambient:before,.ambient:after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;filter:blur(90px);opacity:.14;animation:drift 14s ease-in-out infinite alternate}.ambient:before{background:#6366f1;left:-180px;top:10%}.ambient:after{background:#c026d3;right:-200px;bottom:-10%;animation-delay:-5s}@keyframes drift{to{transform:translate(60px,-35px) scale(1.12)}}
+.shell{position:relative;z-index:1;width:min(1160px,100%);height:min(700px,calc(100dvh - 32px));min-height:0;display:grid;grid-template-columns:1.08fr .92fr;border:1px solid rgba(255,255,255,.1);border-radius:28px;overflow:hidden;background:rgba(20,20,26,.82);box-shadow:0 35px 120px #0009,0 0 80px rgba(99,102,241,.08);backdrop-filter:blur(22px)}
+.visual{position:relative;height:100%;min-height:0;padding:28px 34px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;border-right:1px solid var(--line);background:linear-gradient(150deg,rgba(99,102,241,.10),rgba(22,22,26,.12) 48%,rgba(168,85,247,.08))}.visual:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 65%,rgba(14,14,17,.65));pointer-events:none}.brand{position:relative;z-index:3;display:flex;align-items:center;gap:12px}.brand img{width:40px;height:40px;object-fit:contain;filter:drop-shadow(0 0 16px #8b5cf677)}.brand b{font:700 19px 'Space Grotesk';letter-spacing:3px}.brand small{display:block;margin-top:3px;color:#9ca3af;font-size:9px;letter-spacing:2.8px}
+.core-stage{position:relative;flex:1;min-height:0;width:100%;display:grid;place-items:center;overflow:hidden;perspective:900px}
+.grid-orbit{position:absolute;width:min(420px,80%);aspect-ratio:1;border-radius:50%;border:1px solid rgba(139,92,246,.14);transform:rotateX(68deg) rotateZ(-18deg);pointer-events:none}
+.visual-copy{position:relative;z-index:3;max-width:470px}.eyebrow{font-size:10px;letter-spacing:3px;color:#c4b5fd;font-weight:700}.visual-copy h2{font:600 clamp(26px,3vw,38px)/1.12 'Space Grotesk';letter-spacing:-1.3px;margin:8px 0}.visual-copy h2 span{background:var(--grad);background-clip:text;color:transparent}.visual-copy p{max-width:430px;color:#a1a1aa;font-size:12.5px;line-height:1.6;margin:0}.status{position:relative;z-index:3;display:flex;align-items:center;gap:9px;margin-top:14px;color:#a1a1aa;font-size:10px;letter-spacing:1.5px}.status i{width:7px;height:7px;border-radius:50%;background:#a78bfa;box-shadow:0 0 12px #8b5cf6;animation:pulse 1.8s infinite}
+.form-side{height:100%;min-height:0;padding:30px clamp(26px,4vw,56px);display:flex;flex-direction:column;justify-content:center;overflow-y:auto;scrollbar-width:none}.form-side::-webkit-scrollbar{display:none}.mobile-brand{display:none}.kicker{font-size:10px;letter-spacing:2.5px;font-weight:700;color:#a78bfa}.form-side h1{font:700 clamp(28px,3.4vw,38px)/1.1 'Space Grotesk';letter-spacing:-1.2px;margin:8px 0 6px}.intro{font-size:13px;line-height:1.55;color:var(--muted);margin:0 0 18px}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px;border:1px solid var(--line);border-radius:13px;background:#101014;margin-bottom:16px}.tabs button{height:38px;border:0;border-radius:9px;background:transparent;color:#8f929d;font:600 12px Inter;cursor:pointer;transition:.25s}.tabs button.active{color:white;background:linear-gradient(110deg,#6366f1,#8b5cf6 60%,#a855f7);box-shadow:0 6px 22px #8b5cf644}.field{margin:11px 0}.field label{display:block;margin-bottom:6px;color:#d4d4dc;font-size:12px;font-weight:600}.input-wrap{position:relative}.field input{width:100%;height:48px;padding:0 16px;border:1px solid #34343e;border-radius:12px;background:#111116;color:#f4f4f5;font:14px Inter;outline:none;transition:.22s}.field input:focus{border-color:#8b5cf6;box-shadow:0 0 0 4px #8b5cf61c,0 0 24px #8b5cf610}.field input::placeholder{color:#62636e}.toggle{position:absolute;right:12px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#a78bfa;font-size:10px;font-weight:700;letter-spacing:1px;cursor:pointer;padding:8px}.primary{width:100%;height:48px;margin-top:10px;border:0;border-radius:12px;color:#fff;font:700 12px Inter;letter-spacing:1.1px;background:var(--grad);box-shadow:0 12px 30px #7c3aed3b;cursor:pointer;transition:.25s}.primary:hover{transform:translateY(-1px);box-shadow:0 16px 36px #7c3aed55;filter:brightness(1.08)}.primary:disabled{opacity:.6;cursor:wait;transform:none}.switchline{text-align:center;color:#92939e;font-size:12px;margin:14px 0}.textbtn{border:0;background:none;color:#c4b5fd;font-weight:700;cursor:pointer}.privacy{margin-top:10px;padding:11px;border:1px solid rgba(139,92,246,.22);border-radius:12px;background:linear-gradient(120deg,rgba(99,102,241,.09),rgba(168,85,247,.05));color:#a1a1aa;font-size:10px;line-height:1.55;display:flex;gap:10px}.privacy b{color:#ddd6fe}.lock{font-size:16px}.fine{color:#666873;text-align:center;font-size:9px;letter-spacing:1.7px;margin-top:12px}.message{min-height:18px;color:#d8b4fe;font-size:12px;margin-top:8px;line-height:1.4}.hidden{display:none!important}
+
+.planet-system{position:relative;width:min(280px,60vw);aspect-ratio:1;display:grid;place-items:center;z-index:2;transform-style:preserve-3d}
+.planet-glow{position:absolute;inset:14%;border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,.38),rgba(99,102,241,.14) 50%,transparent 74%);filter:blur(16px);animation:planetPulse 4s ease-in-out infinite alternate}
+.planet{position:relative;width:44%;aspect-ratio:1;border-radius:50%;overflow:hidden;z-index:3;background:radial-gradient(circle at 30% 25%,#ddd6fe 0,#8b5cf6 28%,#312e81 68%,#090914 100%);box-shadow:inset -18px -14px 28px rgba(4,4,16,.92),inset 7px 6px 16px rgba(255,255,255,.32),0 0 28px rgba(139,92,246,.72)}
+.planet-surface{position:absolute;top:0;left:0;width:200%;height:100%;display:flex;animation:earthScroll 6s linear infinite;will-change:transform}
+.planet-map{width:50%;height:100%;background:
+  radial-gradient(ellipse 30% 20% at 22% 35%,rgba(233,213,255,.65) 0 98%,transparent 100%),
+  radial-gradient(ellipse 36% 24% at 52% 62%,rgba(196,181,253,.55) 0 98%,transparent 100%),
+  radial-gradient(ellipse 24% 18% at 78% 28%,rgba(240,171,252,.55) 0 98%,transparent 100%),
+  repeating-linear-gradient(90deg,transparent 0 18px,rgba(255,255,255,.16) 19px 21px)}
+.planet:after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(90deg,rgba(4,4,16,.85),transparent 30%,rgba(255,255,255,.14) 50%,transparent 72%,rgba(4,4,16,.78));pointer-events:none}
+
+.orbit-ring{position:absolute;width:96%;height:42%;border-radius:50%;border:2px solid rgba(196,181,253,.85);border-left-color:rgba(99,102,241,.22);border-right-color:rgba(236,72,153,.85);box-shadow:0 0 12px rgba(139,92,246,.3);pointer-events:none;z-index:4;transform-style:preserve-3d;animation:ringTiltSwing 8s ease-in-out infinite alternate;will-change:transform}
+.orbit-ring:before{content:"";position:absolute;top:-5px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#f5d0fe;box-shadow:0 0 14px 4px #c026d3}
+
+@keyframes earthScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes ringTiltSwing{
+  0%{transform:rotate(-22deg) rotateX(58deg) scaleY(.94)}
+  50%{transform:rotate(14deg) rotateX(72deg) scaleY(1.04)}
+  100%{transform:rotate(-38deg) rotateX(62deg) scaleY(.98)}
+}
+@keyframes planetPulse{to{transform:scale(1.08);opacity:.72}}
+@keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}
+
+@media(max-width:900px){html,body{height:auto;min-height:100dvh;overflow-y:auto;overflow-x:hidden}body{padding:12px;display:block}.shell{height:auto;max-height:none;grid-template-columns:1fr;max-width:560px;margin:0 auto}.visual{height:auto;min-height:260px;padding:20px 22px;border-right:0;border-bottom:1px solid var(--line)}.core-stage{height:170px;flex:none}.planet-system{width:170px}.visual-copy h2{font-size:24px}.form-side{height:auto;overflow:visible;padding:26px 22px}.brand{display:none}.mobile-brand{display:flex;align-items:center;gap:10px;margin-bottom:20px}.mobile-brand img{width:34px}.mobile-brand b{font:700 16px 'Space Grotesk';letter-spacing:2px}}
+</style></head><body><div class="ambient"></div><main class="shell">
+<section class="visual"><div class="brand"><img src="/nexus2.png" alt="NEXUS"><div><b>NEXUS AI</b><small>INTELLIGENCE, CONNECTED</small></div></div>
+<div class="core-stage" aria-hidden="true">
+  <div class="grid-orbit"></div>
+  <div class="planet-system" role="presentation">
+    <div class="planet-glow"></div>
+    <div class="orbit-ring"></div>
+    <div class="planet">
+      <div class="planet-surface">
+        <div class="planet-map"></div>
+        <div class="planet-map"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="visual-copy"><div class="eyebrow">YOUR INTELLIGENCE, EVOLVED</div><h2>Think beyond.<br><span>Connect to more.</span></h2><p>A focused space for ideas, exploration and creation. Your account and chat history stay on this device with optional local folder vault syncing.</p><div class="status"><i></i> NEXUS CORE · READY</div></div></section>
+<section class="form-side"><div class="mobile-brand"><img src="/nexus.jpeg" alt=""><b>NEXUS AI</b></div><div class="kicker">SECURE ACCESS PORTAL</div><h1 id="heading">Create your account.</h1><p class="intro" id="sub">Create your NEXUS account to get started.</p>
+<div id="fields"><div class="field"><label for="displayName">Your name</label><input id="displayName" type="text" maxlength="80" placeholder="Enter your name" autocomplete="name" required></div><div class="field"><label for="email">Email address</label><input id="email" type="email" placeholder="you@example.com" autocomplete="email"></div><div class="field" id="passwordField"><label for="password">Password</label><div class="input-wrap"><input id="password" type="password" placeholder="Enter your password" autocomplete="new-password"><button class="toggle" id="togglePassword" type="button" onclick="togglePassword()">SHOW</button></div></div></div>
+<button class="primary" id="primary" type="button" onclick="submitAuth()">CREATE ACCOUNT&nbsp; →</button><div class="message" id="msg" aria-live="polite"></div><div class="switchline" id="modeLine">Already have an account on this device? <button class="textbtn" type="button" onclick="toggleAuthMode()">Sign in</button></div>
+<div class="privacy"><span class="lock">◈</span><span><b>Private by design.</b> Your account and chat history are stored locally in this browser. No account database is used. Prompts sent for AI responses are processed by our AI service.</span></div><div class="fine">LOCAL DEVICE ACCOUNT · PASSWORD PROTECTED</div></section></main>
+<script>
+let authMode='register';
+const $=id=>document.getElementById(id);
+function message(t){$('msg').textContent=t}
+function togglePassword(){const p=$('password');p.type=p.type==='password'?'text':'password';$('togglePassword').textContent=p.type==='password'?'SHOW':'HIDE'}
+function setMode(mode){authMode=mode;$('displayName').parentElement.style.display=mode==='register'?'':'none';$('heading').textContent=mode==='register'?'Create your account.':'Welcome back.';$('sub').textContent=mode==='register'?'Create your NEXUS account on this device.':'Sign in using the account saved on this device.';$('primary').textContent=mode==='register'?'CREATE ACCOUNT →':'SIGN IN →';$('password').autocomplete=mode==='register'?'new-password':'current-password';$('modeLine').innerHTML=mode==='register'?'Already have an account on this device? <button class="textbtn" type="button" onclick="toggleAuthMode()">Sign in</button>':'New to NEXUS? <button class="textbtn" type="button" onclick="toggleAuthMode()">Create account</button>';message('')}
+function toggleAuthMode(){setMode(authMode==='register'?'login':'register')}
+function b64(bytes){return btoa(String.fromCharCode(...new Uint8Array(bytes)))}
+function unb64(value){return Uint8Array.from(atob(value),c=>c.charCodeAt(0))}
+async function makePasswordRecord(password,saltBytes=null){const salt=saltBytes||crypto.getRandomValues(new Uint8Array(16));const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveBits']);const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:210000,hash:'SHA-256'},material,256);return {salt:b64(salt),hash:b64(bits),iterations:210000}}
+async function passwordMatches(password,record){const result=await makePasswordRecord(password,unb64(record.salt));return result.hash===record.hash}
+function saveLocalAccount(account){localStorage.setItem('nexus_local_account_v1',JSON.stringify(account))}
+function getLocalAccount(){try{return JSON.parse(localStorage.getItem('nexus_local_account_v1')||'null')}catch{return null}}
+async function submitAuth(){const btn=$('primary');btn.disabled=true;try{
+ const email=$('email').value.trim().toLowerCase(),password=$('password').value;
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))throw Error('Please enter a valid email address.');
+ if(authMode==='login'){
+   const account=getLocalAccount();if(!account||account.email!==email)throw Error('No account found on this device. Please create an account first.');
+   if(!await passwordMatches(password,account.passwordRecord))throw Error('Incorrect password.');
+   const check=await fetch('/api/auth/me',{headers:{Authorization:'Bearer '+account.authToken}});if(!check.ok)throw Error('Session expired. Please create your account again.');
+   location.href='/nexus.html';return;
+ }
+ const name=$('displayName').value.trim();if(!name)throw Error('Please enter your name.');if(password.length<10)throw Error('Password must be at least 10 characters long.');
+ const passwordRecord=await makePasswordRecord(password);
+ const r=await fetch('/api/auth/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,email})});const d=await r.json();if(!r.ok)throw Error(d.error||'Unable to create account.');
+ saveLocalAccount({name:d.name,email:d.email,passwordRecord,authToken:d.auth_token});sessionStorage.setItem('nexus_first_setup','1');location.href='/trial.html';
+ }catch(e){message(e.message)}finally{btn.disabled=false}}
+(async function autoLogin(){const account=getLocalAccount();if(!account?.authToken)return;try{const r=await fetch('/api/auth/me',{headers:{Authorization:'Bearer '+account.authToken}});if(r.ok)location.replace('/nexus.html')}catch(e){console.info('Sign-in is available when the server reconnects.')}})();
+</script></body></html>
