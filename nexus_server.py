@@ -81,6 +81,22 @@ def nexus_page():
 @app.get("/trial.html")
 def trial_page():
     return send_from_directory(BASE_DIR, "trial.html")
+@app.get("/nexus-192.png")
+def nexus_icon_192():
+    return send_from_directory(
+        BASE_DIR,
+        "nexus-192.png",
+        mimetype="image/png"
+    )
+
+@app.get("/nexus-512.png")
+def nexus_icon_512():
+    return send_from_directory(
+        BASE_DIR,
+        "nexus-512.png",
+        mimetype="image/png"
+    )
+
 @app.get("/manifest.json")
 def web_manifest():
     return send_from_directory(
