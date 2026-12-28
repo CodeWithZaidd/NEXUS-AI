@@ -1,0 +1,18 @@
+{
+  "id": "/",
+  "name": "NEXUS AI",
+  "short_name": "NEXUS AI",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0e0e11",
+  "theme_color": "#0e0e11",
+  "icons": [
+    {
+      "src": "/nexus2.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
